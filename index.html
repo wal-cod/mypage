@@ -2,17 +2,13 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>تطوير مواقع المدارس الخاصة ومراكز اللغات</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- AOS Animation Library -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <script>
@@ -34,44 +30,47 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #0B1F4D;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .glass {
+        html, body {
+            overflow-x: hidden !important;
+            width: 100%;
+            background-color: #0B1F4D;
+            font-family: 'Cairo', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(11, 31, 77, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
             background: rgba(30, 58, 138, 0.2);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .glass-premium {
-            background: rgba(59, 130, 246, 0.15);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(59, 130, 246, 0.3);
-        }
-        /* Mobile Menu Glass */
         .glass-mobile {
-            background: rgba(11, 31, 77, 0.95);
+            background: rgba(11, 31, 77, 0.98);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
         }
     </style>
 </head>
-<body class="text-white overflow-x-hidden selection:bg-navy-bright selection:text-white">
+<body class="text-white selection:bg-navy-bright selection:text-white relative">
 
-    <!-- background blobs -->
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-navy-bright/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-navy-royal/20 rounded-full blur-[150px] pointer-events-none"></div>
-
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5 dynamic-nav shadow-lg">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="text-2xl font-black bg-gradient-to-l from-white to-navy-bright bg-clip-text text-transparent tracking-wide">
-                EDU<span class="text-navy-bright">CRAFT</span>
+    <header class="fixed top-0 left-0 right-0 w-full z-50 glass-nav">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between relative w-full">
+            
+            <div class="flex items-center shrink-0">
+                <a href="#hero" class="text-xl sm:text-2xl font-black bg-gradient-to-l from-white to-navy-bright bg-clip-text text-transparent tracking-wider whitespace-nowrap">
+                    EDU<span class="text-navy-bright">CRAFT</span>
+                </a>
             </div>
 
-            <!-- Desktop Navigation -->
             <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-gray-300">
                 <a href="#hero" class="hover:text-white transition-colors">الرئيسية</a>
                 <a href="#previews" class="hover:text-white transition-colors">نماذج المواقع</a>
@@ -81,20 +80,20 @@
                 <a href="#faq" class="hover:text-white transition-colors">الأسئلة الشائعة</a>
             </div>
 
-            <div class="hidden lg:block">
-                <a href="#packages" class="bg-navy-bright hover:bg-blue-600 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 shadow-lg shadow-navy-bright/20 hover:scale-105 inline-block">
+            <div class="hidden lg:block shrink-0">
+                <a href="#packages" class="bg-navy-bright hover:bg-blue-600 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 shadow-lg shadow-navy-bright/20 inline-block">
                     اطلب موقع مؤسستك
                 </a>
             </div>
 
-            <!-- Hamburger Button (Mobile & Tablet) -->
-            <button id="menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-gray-200 hover:text-white focus:outline-none p-2 rounded-xl bg-white/5 border border-white/10" aria-label="Toggle Menu">
-                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
-            </button>
-        </div>
+            <div class="lg:hidden flex items-center shrink-0">
+                <button id="menu-btn" onclick="toggleMobileMenu()" class="text-gray-200 hover:text-white p-2.5 rounded-xl bg-white/5 border border-white/10 focus:outline-none" aria-label="Toggle Menu">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden glass-mobile border-b border-white/10 px-6 pt-4 pb-8 transition-all duration-300">
+        <div id="mobile-menu" class="hidden lg:hidden glass-mobile border-b border-white/10 px-6 pt-4 pb-8 transition-all duration-300 w-full">
             <div class="flex flex-col gap-4 text-sm font-semibold text-gray-200">
                 <a href="#hero" onclick="toggleMobileMenu()" class="hover:text-navy-bright transition-colors py-2 border-b border-white/5">الرئيسية</a>
                 <a href="#previews" onclick="toggleMobileMenu()" class="hover:text-navy-bright transition-colors py-2 border-b border-white/5">نماذج المواقع</a>
@@ -107,50 +106,79 @@
                 </a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="pt-40 pb-24 px-6 max-w-7xl mx-auto flex flex-col items-center text-center relative z-10 min-h-screen justify-center">
-        <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-xs font-medium text-navy-bright mb-6" data-aos="fade-down">
-            <span class="w-2 h-2 rounded-full bg-navy-bright animate-pulse"></span>
-            حلول رقمية متخصصة للمؤسسات التعليمية والأكاديمية
-        </div>
-        <h1 class="text-4xl md:text-6xl font-black leading-[1.25] md:leading-[1.2] max-w-4xl text-white mb-8" data-aos="fade-up" data-aos-delay="100">
-            نطوّر مواقع إلكترونية احترافية للمدارس الخاصة ومراكز اللغات تعكس <span class="bg-gradient-to-r from-navy-bright to-blue-400 bg-clip-text text-transparent">هويتك التعليمية</span> وتسهّل تسجيل الطلاب.
-        </h1>
+    <main class="pt-24">
         
-        <!-- Features Grid inside Hero -->
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl w-full my-12 text-sm text-gray-300 font-medium" data-aos="fade-up" data-aos-delay="200">
-            <div class="glass py-4 px-3 rounded-2xl flex flex-col items-center gap-2 border border-white/5 hover:border-white/10 transition-all">
-                <i class="fa-solid fa-graduation-cap text-navy-bright text-lg"></i>
-                <span>نظام تسجيل وأولياء الأمور</span>
-            </div>
-            <div class="glass py-4 px-3 rounded-2xl flex flex-col items-center gap-2 border border-white/5 hover:border-white/10 transition-all">
-                <i class="fa-solid fa-gauge-high text-green-400 text-lg"></i>
-                <span>سرعة وأداء عالٍ</span>
-            </div>
-            <div class="glass py-4 px-3 rounded-2xl flex flex-col items-center gap-2 border border-white/5 hover:border-white/10 transition-all">
-                <i class="fa-solid fa-language text-yellow-400 text-lg"></i>
-                <span>دعم متعدد اللغات</span>
-            </div>
-            <div class="glass py-4 px-3 rounded-2xl flex flex-col items-center gap-2 border border-white/5 hover:border-white/10 transition-all">
-                <i class="fa-solid fa-shield-halved text-red-400 text-lg"></i>
-                <span>حماية وأمان للبيانات</span>
-            </div>
-            <div class="glass col-span-2 md:col-span-1 py-4 px-3 rounded-2xl flex flex-col items-center gap-2 border border-white/5 hover:border-white/10 transition-all">
-                <i class="fa-solid fa-headset text-purple-400 text-lg"></i>
-                <span>دعم فني وتدريب مستمر</span>
-            </div>
-        </div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-navy-bright/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-        <div data-aos="fade-up" data-aos-delay="300">
-            <a href="#packages" class="bg-gradient-to-r from-navy-bright to-blue-600 hover:from-blue-600 hover:to-navy-bright text-white font-bold text-lg px-12 py-5 rounded-2xl transition-all duration-300 shadow-xl shadow-navy-bright/20 hover:shadow-navy-bright/30 inline-block transform hover:-translate-y-1">
-                اطلب موقع مدرستك الآن
-                <i class="fa-solid fa-arrow-left mr-2 text-sm"></i>
-            </a>
-        </div>
-    </section>
+        <section id="hero" class="py-12 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col items-center text-center relative z-10 min-h-[calc(100vh-6rem)] justify-center">
+            <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-xs font-medium text-navy-bright mb-6" data-aos="fade-down">
+                <span class="w-2 h-2 rounded-full bg-navy-bright animate-pulse"></span>
+                حلول رقمية متخصصة للمؤسسات التعليمية والأكاديمية
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black leading-tight sm:leading-[1.2] max-w-4xl text-white mb-8" data-aos="fade-up" data-aos-delay="100">
+                نطوّر مواقع إلكترونية احترافية للمدارس الخاصة ومراكز اللغات تعكس <span class="bg-gradient-to-r from-navy-bright to-blue-400 bg-clip-text text-transparent">هويتك التعليمية</span> وتسهّل تسجيل الطلاب.
+            </h1>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 max-w-5xl w-full my-8 text-xs sm:text-sm text-gray-300 font-medium" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card py-4 px-3 rounded-2xl flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-navy-bright text-lg"></i>
+                    <span>نظام تسجيل وأولياء الأمور</span>
+                </div>
+                <div class="glass-card py-4 px-3 rounded-2xl flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-gauge-high text-green-400 text-lg"></i>
+                    <span>سرعة وأداء عالٍ</span>
+                </div>
+                <div class="glass-card py-4 px-3 rounded-2xl flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-language text-yellow-400 text-lg"></i>
+                    <span>دعم متعدد اللغات</span>
+                </div>
+                <div class="glass-card py-4 px-3 rounded-2xl flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-red-400 text-lg"></i>
+                    <span>حماية وأمان للبيانات</span>
+                </div>
+                <div class="glass-card col-span-2 md:col-span-1 py-4 px-3 rounded-2xl flex flex-col items-center gap-2">
+                    <i class="fa-solid fa-headset text-purple-400 text-lg"></i>
+                    <span>دعم فني وتدريب مستمر</span>
+                </div>
+            </div>
 
+            <div data-aos="fade-up" data-aos-delay="300">
+                <a href="#packages" class="bg-gradient-to-r from-navy-bright to-blue-600 hover:from-blue-600 hover:to-navy-bright text-white font-bold text-base sm:text-lg px-8 sm:px-12 py-4 sm:py-5 rounded-2xl transition-all duration-300 shadow-xl shadow-navy-bright/20 inline-block">
+                    اطلب موقع مدرستك الآن
+                    <i class="fa-solid fa-arrow-left mr-2 text-sm"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+    </script>
+</body>
+</html>
     <!-- Live Previews Section -->
     <section id="previews" class="py-24 px-6 max-w-7xl mx-auto relative z-10 scroll-mt-20">
         <div class="text-center max-w-3xl mx-auto mb-16">
